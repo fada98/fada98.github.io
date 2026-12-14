@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dmytro Brekhunenko – strony i automatyzacje dla sklepów</title>
+<meta name="description" content="Znajduję i poprawiam błędy, przez które sklepy internetowe tracą klientów. SEO, opisy produktów z AI, automatyzacje n8n, strony. Portfolio z działającymi demo.">
+<meta name="theme-color" content="#1a1a19">
+<meta property="og:title" content="Dmytro Brekhunenko – strony i automatyzacje dla sklepów">
+<meta property="og:description" content="Znajduję i poprawiam błędy, przez które sklep traci klientów.">
+<meta property="og:image" content="img/3-leadflow-cover.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ffe600'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='%231a1a19'>DB</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#1a1a19; --bg2:#222221; --panel:#2a2a28; --line:#3a3a37;
+    --ink:#f2f2ee; --muted:#a6a6a0; --dim:#76766f;
+    --concrete:#d8d8d4; --yellow:#ffe600; --red:#ff8a7a;
+    --font:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  ::selection{background:var(--yellow);color:#000}
+  .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+  .in{max-width:1240px;margin:0 auto}
+
+  /* header */
+  .top{position:sticky;top:0;z-index:10;background:rgba(26,26,25,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top .in{display:flex;align-items:center;gap:20px;height:64px}
+  .brand{font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px}
+  .brand i{width:9px;height:9px;border-radius:50%;background:var(--yellow);display:inline-block}
+  .menu{margin-left:auto;display:flex;gap:4px}
+  .menu a{color:var(--muted);font-size:15px;padding:10px 12px;border-radius:8px}
+  .menu a:hover{color:var(--ink);background:var(--bg2)}
+  @media (max-width:640px){.menu a:not(:last-child){display:none}}
+
+  /* hero */
+  .hero{padding-top:clamp(36px,6vw,88px);padding-bottom:clamp(40px,6vw,88px)}
+  .hero .in{display:grid;gap:clamp(28px,4vw,64px);align-items:center}
+  @media (min-width:900px){.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+  .who{color:var(--muted);font-size:15px;margin:0 0 18px}
+  h1{font-weight:500;font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px;max-width:16ch}
+  .sub{color:var(--muted);margin:0 0 30px;max-width:46ch}
+  .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+  .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:16px;background:var(--yellow);color:#111;transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn svg{width:17px;height:17px}
+  .link{font-weight:500;border-bottom:1px solid var(--dim);padding:4px 0}
+  .link:hover{border-color:var(--ink)}
+  :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+
+  /* audit panel = hero picture */
+  .audit{background:var(--concrete);color:#1a1a19;border-radius:16px;padding:clamp(16px,2.4vw,26px);box-shadow:0 24px 60px -24px rgba(0,0,0,.7)}
+  .audit .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+  .audit .head b{font-size:15px;font-weight:600}
+  .audit .head span{font-size:13px;color:#55554f}
+  .url{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #c4c4bf;border-radius:10px;padding:12px 14px;font-size:16px;font-weight:500}
+  .url svg{width:16px;height:16px;color:#77776f;flex:none}
+  .caret{display:inline-block;width:2px;height:19px;background:#1a1a19;margin-left:1px;vertical-align:-4px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .prog{display:flex;justify-content:space-between;font-size:13px;color:#55554f;margin:14px 0 6px}
+  .bar{height:6px;border-radius:6px;background:#c4c4bf;overflow:hidden}
+  .bar b{display:block;height:100%;width:0;background:#1a1a19;border-radius:6px;transition:width .2s linear}
+  .res{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .res li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:#fff;font-size:15px;font-weight:500;opacity:.25;transition:opacity .3s ease}
+  .res li.on{opacity:1}
+  .res .ic{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .res .w .ic{background:var(--yellow);color:#111}
+  .res .e .ic{background:#1a1a19;color:#fff}
+  .res .ok .ic{background:#1a1a19;color:var(--yellow)}
+  .res .v{margin-left:auto;font-size:13px;color:#66665f;white-space:nowrap}
+  .note{font-size:13px;color:#55554f;margin:12px 0 0}
+  @media (max-width:460px){.res .v{display:none}}
+
+  /* sections */
+  .sec{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(8px,2vw,16px)}
+  h2{font-weight:500;font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.015em;margin:0 0 14px;max-width:22ch}
+  .lead{color:var(--muted);margin:0;max-width:56ch}
+  .grid{display:grid;gap:14px;margin-top:30px}
+  @media (min-width:760px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (min-width:1100px){.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media (min-width:700px) and (max-width:1099px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-size:19px;font-weight:600;margin:0 0 8px;line-height:1.25}
+  .card p{margin:0;color:var(--muted);font-size:16px}
+  .ico{width:40px;height:40px;border-radius:10px;background:var(--panel);display:grid;place-items:center;margin-bottom:16px;color:var(--ink)}
+  .ico svg{width:20px;height:20px}
+  .tech{margin-top:14px;font-size:14px;color:var(--dim)}
+
+  /* steps */
+  .steps{display:grid;gap:14px;margin-top:30px;counter-reset:s;list-style:none;padding:0}
+  @media (min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .steps li{counter-increment:s;border-top:2px solid var(--line);padding-top:16px}
+  .steps li::before{content:counter(s);display:block;font-size:15px;color:var(--dim);margin-bottom:8px}
+  .steps b{display:block;font-size:19px;font-weight:600;margin-bottom:6px}
+  .steps span{color:var(--muted);font-size:16px}
+
+  /* projects */
+  .proj{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .proj img{display:block;width:100%;height:auto;aspect-ratio:900/563;object-fit:cover;border-bottom:1px solid var(--line)}
+  .proj .b{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .proj .l{display:flex;gap:10px;margin-top:auto;padding-top:18px}
+  .proj .l a{flex:1;text-align:center;font-weight:600;font-size:15px;padding:12px;border-radius:10px;border:1px solid var(--line)}
+  .proj .l a:first-child{background:var(--ink);color:#111;border-color:var(--ink)}
+  .proj .l a:hover{border-color:var(--muted)}
+
+  /* contact */
+  .contact{margin-top:clamp(56px,8vw,110px);background:var(--concrete);color:#1a1a19}
+  .contact .in{padding:clamp(40px,6vw,80px) 0;display:grid;gap:24px;align-items:end}
+  @media (min-width:900px){.contact .in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+  .contact h2{max-width:18ch}
+  .contact p{margin:0;color:#4a4a45;max-width:48ch}
+  .contact .acts{justify-content:flex-start}
+  @media (min-width:900px){.contact .acts{justify-content:flex-end}}
+  .contact .btn{background:#1a1a19;color:#fff}
+  .contact .link{border-color:#8a8a84}
+  footer{padding-top:28px;padding-bottom:40px;color:var(--dim);font-size:14px}
+  footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  footer a:hover{color:var(--ink)}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top band">
+  <div class="in">
+    <a class="brand" href="#"><i aria-hidden="true"></i>Dmytro Brekhunenko</a>
+    <nav class="menu" aria-label="Menu">
+      <a href="#uslugi">Usługi</a><a href="#portfolio">Portfolio</a><a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero band">
+    <div class="in">
+      <div>
+        <p class="who">Strony i automatyzacje dla małych sklepów · Koszalin, zdalnie w całej Polsce</p>
+        <h1>Znajduję błędy, przez które sklep traci klientów, i je poprawiam</h1>
+        <p class="sub">Nieaktualne promocje, martwe linki, brak opisu w Google, zapytania przepisywane ręcznie. Poprawiam stronę i automatyzuję to, co zjada Twój czas.</p>
+        <div class="acts">
+          <a class="btn" href="#kontakt">Sprawdź mój sklep
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="link" href="#portfolio">Zobacz projekty</a>
+        </div>
+      </div>
+
+      <div class="audit" role="img" aria-label="Przykładowy przegląd sklepu: lista znalezionych problemów">
+        <div class="head"><b>Przegląd sklepu</b><span id="phase">sprawdzam stronę…</span></div>
+        <div class="url">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span id="typed">twoj-sklep-demo.pl</span><span class="caret"></span>
+        </div>
+        <div class="prog"><span>strona główna, menu, karty produktów, dostawa</span><span id="count">48/48</span></div>
+        <div class="bar"><b id="fill" style="width:100%"></b></div>
+        <ul class="res" id="res">
+          <li class="w on"><span class="ic">!</span>Baner promocji po terminie<span class="v">do 11.12</span></li>
+          <li class="w on"><span class="ic">!</span>„Black Friday” nadal w menu<span class="v">grudzień</span></li>
+          <li class="e on"><span class="ic">×</span>Link z banera prowadzi do błędu<span class="v">404</span></li>
+          <li class="w on"><span class="ic">!</span>Brak opisu strony dla Google<span class="v">SEO</span></li>
+          <li class="ok on"><span class="ic">✓</span>Lista poprawek gotowa<span class="v">5 zadań</span></li>
+        </ul>
+        <p class="note">Przykład z typowych błędów, które znajduję na stronach małych sklepów.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="uslugi" class="sec band">
+    <div class="in">
+      <h2>Co mogę zrobić dla Twojego sklepu</h2>
+      <div class="grid g4">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+          <h3>Poprawki na stronie</h3>
+          <p>Stare banery i promocje, martwe linki, brak terminów dostawy, chaos na stronie głównej.</p>
+          <div class="tech">Shoper · WooCommerce · Shopify</div>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></svg></div>
+          <h3>SEO i opisy produktów</h3>
+          <p>Tytuły i opisy dla Google, opisy produktów w jednym stylu. Piszę z pomocą AI, każdy tekst sprawdzam sam.</p>
+          <div class="tech">SEO · OpenAI · Claude</div>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg></div>
+          <h3>Automatyzacje</h3>
+          <p>Zapytania i wiadomości same trafiają do arkusza lub na Telegram, a na częste pytania od razu idzie odpowiedź.</p>
+          <div class="tech">n8n · Google Sheets · Telegram</div>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div>
+          <h3>Strony i landing page</h3>
+          <p>Szybkie, czytelne strony dopracowane na telefon. Na platformie sklepu albo od zera.</p>
+          <div class="tech">React · TypeScript · Supabase</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band">
+    <div class="in">
+      <h2>Jak pracuję</h2>
+      <ol class="steps">
+        <li><b>Krótka lista</b><span>Oglądam Twoją stronę i wysyłam konkretne rzeczy do poprawy.</span></li>
+        <li><b>Cena z góry</b><span>Ustalamy zakres, termin i cenę, zanim zacznę.</span></li>
+        <li><b>Efekt</b><span>Wprowadzam zmiany i pokazuję, co się poprawiło.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="portfolio" class="sec band">
+    <div class="in">
+      <h2>Projekty, które można kliknąć</h2>
+      <p class="lead">Każdy ma działające demo, a kod jest otwarty na GitHubie.</p>
+      <div class="grid g2">
+        <article class="card proj">
+          <img src="img/3-leadflow-cover.jpg" alt="LeadFlow – automatyczna obsługa zapytań klientów" loading="lazy" width="900" height="563">
+          <div class="b">
+            <h3>LeadFlow · automatyczna obsługa zapytań</h3>
+            <p>Zapytanie ze strony trafia do AI, które wyciąga budżet, termin i usługę, ocenia priorytet, zapisuje w Google Sheets i powiadamia zespół na Telegramie.</p>
+            <div class="tech">n8n · OpenAI · Google Sheets · Telegram</div>
+            <div class="l"><a href="https://fada98.github.io/leadflow/">Demo</a><a href="https://github.com/fada98/leadflow">Kod</a></div>
+          </div>
+        </article>
+        <article class="card proj">
+          <img src="img/4-rulewise-cover.jpg" alt="RuleWise – asystent AI do dokumentów" loading="lazy" width="900" height="563">
+          <div class="b">
+            <h3>RuleWise · asystent AI do dokumentów</h3>
+            <p>Wgrywasz PDF i zadajesz pytanie. Odpowiedź opiera się tylko na dokumencie i podaje cytat ze stroną.</p>
+            <div class="tech">OpenAI · RAG · Supabase pgvector</div>
+            <div class="l"><a href="https://fada98.github.io/rulewise/">Demo</a><a href="https://github.com/fada98/rulewise">Kod</a></div>
+          </div>
+        </article>
+        <article class="card proj">
+          <img src="img/1-primedetail-cover.jpg" alt="PrimeDetail – strona firmy usługowej" loading="lazy" width="900" height="563">
+          <div class="b">
+            <h3>PrimeDetail · strona firmy usługowej</h3>
+            <p>Cennik, opinie, FAQ, suwaki „przed/po” i formularz rezerwacji. Dopracowana na telefon, z SEO.</p>
+            <div class="tech">React · TypeScript · SEO</div>
+            <div class="l"><a href="https://fada98.github.io/PrimeDetail/">Demo</a><a href="https://github.com/fada98/PrimeDetail">Kod</a></div>
+          </div>
+        </article>
+        <article class="card proj">
+          <img src="img/2-bookingflow-cover.jpg" alt="BookingFlow – system rezerwacji wizyt" loading="lazy" width="900" height="563">
+          <div class="b">
+            <h3>BookingFlow · rezerwacja wizyt</h3>
+            <p>Rezerwacja w 5 krokach, dostępność na bieżąco, panel administratora, grafik pracowników i statystyki.</p>
+            <div class="tech">Next.js · Supabase · PostgreSQL</div>
+            <div class="l"><a href="https://fada98.github.io/bookingflow/">Demo</a><a href="https://github.com/fada98/bookingflow">Kod</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="contact band">
+    <div class="in">
+      <div>
+        <h2>Masz sklep? Zerknę na niego.</h2>
+        <p>Napisz i podaj adres sklepu, a odeślę krótką listę rzeczy, które warto poprawić.</p>
+      </div>
+      <div class="acts">
+        <a class="btn" href="mailto:brekhunenko.dmytro@gmail.com?subject=Sklep%20%E2%80%93%20zapytanie">brekhunenko.dmytro@gmail.com</a>
+        <a class="link" href="https://github.com/fada98">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="in"><span>© 2026 Dmytro Brekhunenko</span><a href="https://github.com/fada98">github.com/fada98</a></div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const typed = document.getElementById('typed'), fill = document.getElementById('fill'),
+        count = document.getElementById('count'), phase = document.getElementById('phase'),
+        items = [...document.querySelectorAll('#res li')];
+  const sites = ['twoj-sklep-demo.pl', 'swieczkowo-przyklad.pl', 'kubeczkownia-demo.pl'];
+  const TOTAL = 48;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function run() {
+    let i = 0;
+    while (true) {
+      const s = sites[i++ % sites.length];
+      items.forEach(li => li.classList.remove('on'));
+      fill.style.width = '0'; count.textContent = '0/' + TOTAL; phase.textContent = 'wpisuję adres…'; typed.textContent = '';
+      for (let c = 1; c <= s.length; c++) { typed.textContent = s.slice(0, c); await wait(65); }
+      await wait(300); phase.textContent = 'sprawdzam stronę…';
+      for (let n = 0; n <= TOTAL; n++) {
+        fill.style.width = (n / TOTAL * 100) + '%'; count.textContent = n + '/' + TOTAL;
+        const k = Math.floor(n / TOTAL * (items.length - 1));
+        for (let j = 0; j < k; j++) items[j].classList.add('on');
+        await wait(50);
+      }
+      items.forEach(li => li.classList.add('on')); phase.textContent = 'gotowe';
+      await wait(4500);
+    }
+  }
+  if (!reduce) run();
+}
+</script>
+</body>
+</html>
