@@ -200,10 +200,23 @@ canvas{mask-image:radial-gradient(ellipse 85% 43%,transparent 25%,#000 100%)}
 @media(prefers-reduced-motion:reduce){.demo,.audit,.preview,.card:nth-child(even) .demo,.proj:nth-child(odd) .preview{transform:none}}
 
 .brand strong span{font:inherit}
-.language{position:relative;margin-left:auto;margin-right:18px;font:600 14px Arial;display:flex;align-items:center;gap:8px;padding:10px 4px}
-.language:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
-.language select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.language:focus-within{outline:2px solid white;outline-offset:2px;border-radius:6px}
+
+.language{position:relative;margin-left:auto;margin-right:12px;font:600 14px Arial}
+.language summary{display:flex;align-items:center;justify-content:center;gap:7px;list-style:none;padding:0 12px;height:40px;border-radius:30px;cursor:pointer;transition:background .2s;user-select:none}
+.language summary::-webkit-details-marker{display:none}
+.language summary svg{transition:transform .25s;color:#bbb}
+.language[open] summary svg{transform:rotate(180deg)}
+.language summary:hover,.language[open] summary{background:#ffffff12}
+.language :focus-visible{outline:2px solid #ccc;outline-offset:1px}
+.choices{position:absolute;top:calc(100% + 20px);right:0;width:196px;padding:6px;border-radius:20px;border:1px solid #ffffff24;background:#181818;box-shadow:0 15px 44px #0007,0 2px 6px #0004}
+.language[open] .choices{animation:unfold .22s ease-out;transform-origin:top right}
+@keyframes unfold{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.choices a{display:flex;align-items:center;gap:12px;padding:0 13px;height:44px;font:500 15px Arial;border-radius:13px;color:#ccc;transition:background .15s,color .15s}
+.choices small{font:12px Consolas,monospace;letter-spacing:0;color:#999}
+.choices a[aria-current]{background:#ffffff10;color:white}
+.choices a[aria-current]:after{content:'';margin-left:auto;width:6px;height:11px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+.choices a:hover,.choices a:focus-visible{background:#ffffff19;color:white}
+@media(max-width:780px){.language summary{padding:0 6px;gap:4px}.choices{right:-48px;top:calc(100% + 14px)}}
 .contactLink{margin-left:0}
 html:not(:lang(pl)) .copy h1{font-size:min(5.15vw,94px)}
 html:lang(uk) h1,html:lang(uk) h2{letter-spacing:-.055em}

@@ -1,11 +1,30 @@
 const language = document.documentElement.lang;
-const picker = document.querySelector('.language select');
-picker.onchange = () => {
- const target = new URL(picker.value, location.href);
- target.hash = location.hash;
- location.assign(target);
-};
-addEventListener('pageshow',()=>picker.selectedIndex=['pl','uk','en'].indexOf(language));
+const picker = document.querySelector('.language');
+const trigger = picker.querySelector('summary');
+const choices = [...picker.querySelectorAll('a')];
+function syncLinks(){
+ for(const link of choices) link.hash=location.hash;
+}
+syncLinks();
+addEventListener('hashchange',syncLinks);
+addEventListener('pageshow',()=>{picker.open=false;syncLinks()});
+for(const event of ['click','focusin']){
+ document.addEventListener(event,e=>{if(!picker.contains(e.target))picker.open=false});
+}
+picker.addEventListener('keydown',e=>{
+ if(e.key==='Escape' && picker.open){
+  picker.open=false;
+  trigger.focus();
+ }
+ if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+  e.preventDefault();
+  picker.open=true;
+  const index=choices.indexOf(document.activeElement);
+  const next=e.key==='Home'?0:e.key==='End'?choices.length-1:
+   e.key==='ArrowDown'?(index+1)%choices.length:index<=0?choices.length-1:index-1;
+  requestAnimationFrame(()=>choices[next].focus());
+ }
+});
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const field = document.querySelector('.field');
 const canvas = field.querySelector('canvas'), ctx = canvas.getContext('2d');
