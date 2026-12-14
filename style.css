@@ -1,0 +1,213 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:#080808;color:#fafafa;font:16px Arial,sans-serif}
+body,h1,h2,h3,p,ol,ul{margin:0}
+::selection{background:white;color:black}
+a{color:inherit;text-decoration:none}
+.in{width:min(88%,1510px);margin:auto}
+header{position:sticky;top:0;background:#080808db;backdrop-filter:blur(20px);z-index:5}
+header .in,nav,.brand,.acts,.btn,.contactLink,.link,footer,small,.track,.ticker,.head,.prog,.url,.res li,.l{display:flex;align-items:center}
+header .in,footer,.head,.prog{justify-content:space-between}
+header .in{height:92px}
+.brand{font-size:19px;font-weight:bold;letter-spacing:-.8px;gap:12px}
+.star{width:37px;transition:transform .8s}
+.brand:hover .star{transform:rotate(135deg)}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:38px;color:#ccc;font-size:15px}
+nav a,.link,.l a,footer a{position:relative;padding:6px 0}
+nav a:after,.link:after,.l a:after,footer a:after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:.35s}
+a:hover:after{transform:scaleX(1)}
+button{display:none}
+.contactLink,.btn{border-radius:50px;gap:22px;font-size:15px;font-weight:600;transition:.35s}
+.contactLink{border:1px solid #666;padding:11px 22px}
+a span{font:21px/1 Arial;transition:transform .35s}
+.contactLink:hover,.btn{color:#090909;background:white}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(610px,calc(100svh - 200px),66vw);padding:5vw 0 6vw}
+.copy{position:relative;z-index:1;pointer-events:none}
+.copy a{pointer-events:auto}
+small,.tech,.v,#phase,.prog{font:12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1.1px;color:#aaa}
+small i{width:7px;height:7px;background:white;border-radius:100%;margin:0 15px 0 5px;box-shadow:0 0 0 5px #ffffff18,0 0 15px #ffffff70}
+h1,h2{font-size:min(6.65vw,114px);font-weight:500;line-height:.98;letter-spacing:-.073em;margin:32px 0}
+h1 span{display:block;overflow:hidden;padding:.08em .12em .12em 0;margin:-.2em 0 0}
+h1 span:first-child{margin-top:0}
+h1 b{display:block;font-weight:inherit;animation:rise 1s cubic-bezier(.16,1,.3,1) both}
+h1 span:nth-child(2) b{animation-delay:.11s}
+h1 span:last-child b{animation-delay:.22s;color:#969696}
+@keyframes rise{from{transform:translateY(112%)}}
+p,.steps span{font-size:17px;color:#aaa;line-height:1.55;letter-spacing:-.015em}
+.copy p{max-width:min(36vw,490px);font-size:clamp(17px,1.35vw,22px);animation:fade 1s .35s both}
+.acts{gap:32px;margin-top:35px;animation:fade 1s .45s both}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}}
+.btn{padding:18px 26px}
+.btn:hover{background:#ccc;transform:translateY(-3px)}
+a:hover span{transform:translate(3px,-3px)}
+.link{gap:12px;font-size:15px}
+.link:hover span{transform:translateY(4px)}
+.ticker{overflow:hidden;border-block:1px solid #292929;height:108px;position:relative;background:#0d0d0d}
+.track{gap:3.5vw;padding-right:3.5vw;animation:roll 45s linear infinite;color:#aaa;font-size:clamp(22px,2.1vw,38px);font-weight:bold;letter-spacing:-.06em}
+.track svg{width:20px;flex:none;color:#555}
+@keyframes roll{to{transform:translateX(-100%)}}
+.sec,.contact{padding-block:clamp(80px,9vw,155px)}
+h2{font-size:clamp(44px,5.6vw,94px);margin:24px 0 60px}
+h2,.card,.steps li,.audit{transition:opacity .8s,transform .85s cubic-bezier(.2,.8,.2,1)}
+.waiting{opacity:0;transform:translateY(46px)}
+.ico{grid-row:span 2;width:38px;transition:.5s}
+.ico svg{stroke-width:1.4}
+.g4 .card:hover .ico{transform:rotate(-12deg) scale(1.18)}
+h3,.steps b{font-size:clamp(23px,2.05vw,38px);letter-spacing:-.045em;font-weight:500}
+.g4 h3{grid-row:span 2;padding-right:20px}
+.tech{font-size:11px;letter-spacing:.7px;color:#999}
+#proces{background:#eee;color:#111}
+#proces .in,.g2{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+#proces small,.steps span{color:#555}
+.steps{padding:0;list-style:none;counter-reset:item}
+.steps li{border-top:1px solid #bbb;padding:22px 0 22px 50px;position:relative}
+.steps li:before{counter-increment:item;content:'0' counter(item);position:absolute;left:0;top:29px;font:14px monospace}
+.steps span{display:block;margin-top:8px}
+.audit{padding:clamp(18px,3vw,54px);border-radius:24px;background:#101010;color:white;box-shadow:0 22px 48px #0002}
+.head b{font-size:21px;letter-spacing:-.04em}
+#phase,.prog,.v{font-size:11px;letter-spacing:0;text-transform:none}
+.url{gap:12px;border:1px solid #444;border-radius:12px;margin:26px 0 20px;padding:16px}
+.url svg{width:18px}
+.bar{margin:12px 0 24px;height:3px;background:#303030}
+.bar b{display:block;background:white;height:100%}
+.res{padding:0}
+.res li{gap:12px;padding:17px 0;border-top:1px solid #333;font-size:15px;opacity:.3;transition:.4s}
+.res .on{opacity:1}
+.ic{border:1px solid #888;border-radius:50%;text-align:center;min-width:22px;line-height:20px}
+.v{margin-left:auto;white-space:nowrap}
+.g2{align-items:start;gap:74px 3vw}
+.preview{display:block;border-radius:16px;overflow:hidden;margin-bottom:26px}
+img{display:block;width:100%;height:auto;filter:grayscale(1);transition:transform .8s}
+.preview:hover img{transform:scale(1.06)}
+.b p{margin:14px 0}
+.l{gap:24px;margin-top:17px}
+.contact{text-align:center;background:#eee;color:#080808}
+.contact small,.contact .acts{justify-content:center}
+.contact small,.contact p{color:#555}
+.contact h2{margin-bottom:26px;font-size:clamp(48px,8vw,140px)}
+.contact p{max-width:510px;margin:auto}
+.contact .btn{background:#111;color:white}
+footer{padding-block:32px;font-size:14px;color:#aaa}
+@media(max-width:980px){
+nav{gap:16px;left:55%}.copy p{max-width:45vw}.acts{gap:18px}.hero{min-height:560px}
+#proces .in{grid-template-columns:1fr}.audit{width:100%}
+}
+@media(max-width:780px){
+header .in{height:70px}.brand{font-size:15px;gap:7px}.star{width:26px}
+.contactLink{margin-left:auto;font-size:13px;padding:7px 12px;gap:6px}
+button{display:grid;gap:6px;background:none;border:0;padding:14px 0 14px 14px}
+button i{width:23px;height:1px;background:white;transition:.3s}
+button[aria-expanded=true] i:first-child{transform:translateY(3.5px) rotate(45deg)}
+button[aria-expanded=true] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+nav{display:none;left:50%;width:100%;top:100%;background:#101010;padding:30px;font-size:24px}
+nav.open{display:grid;animation:fade .35s}
+.hero{flex-direction:column;padding:50px 0 0;align-items:start}
+h1{font-size:12vw;margin:22px 0}
+.copy p{max-width:460px;font-size:16px}
+small{font-size:10px}
+.acts{margin-top:25px;gap:18px;flex-wrap:wrap}
+.btn,.link{font-size:14px;gap:8px}.btn{padding:14px 17px}
+
+.ticker{height:76px}.track{gap:26px;padding-right:26px}
+.g4 .card{grid-template-columns:46px 1fr;padding:26px 0}.ico{width:27px}.ico,.g4 h3{grid-row:auto}.g4 p,.g4 .tech{grid-column:2}
+.g2{grid-template-columns:1fr;gap:48px}
+h2{margin-bottom:36px}
+p,.steps span{font-size:16px}
+.head b{font-size:17px}.res li{font-size:13px;gap:7px}.prog{gap:10px}
+.contact .acts{flex-direction:column}footer{font-size:12px}
+}
+@media(max-width:380px){.brand{font-size:13px}.contactLink span{display:none}.btn,.link{font-size:12px}.acts{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header{top:14px;background:none;backdrop-filter:none;padding-top:1px}
+header .in{position:relative;width:min(92%,1130px);height:66px;background:#151515ca;backdrop-filter:blur(20px);border:1px solid #ffffff30;border-radius:60px;padding:0 12px 0 23px;box-shadow:0 6px 40px #0003}
+.brand .star{width:31px}
+.contactLink{padding:9px 20px}
+.hero{width:100%;isolation:isolate;text-align:center;justify-content:center;min-height:clamp(575px,calc(92svh - 150px),900px);padding:100px 0 80px}
+.copy{margin:auto;width:96%}
+.copy small,.copy .acts{justify-content:center}
+.copy small{color:#bbb}
+.copy p{max-width:min(90%,560px);margin:auto;text-wrap:balance;font-size:clamp(17px,1.3vw,20px)}
+.copy h1{font-size:clamp(54px,5.75vw,105px);line-height:1.04;letter-spacing:-.065em;margin:28px 0 24px}
+h1 span:last-child b{background:linear-gradient(105deg,#888 30%,#eee 50%,#888 70%);background-size:230% 100%;color:transparent;background-clip:text;animation:rise 1s .13s both,shine 8s linear infinite}
+@keyframes shine{from{background-position:180%}to{background-position:-50%}}
+.copy .acts{gap:14px}
+.copy .link{border:1px solid #ffffff42;padding:14px 22px;border-radius:40px;background:#111;transition:background .3s}
+.copy .link:hover{background:#242424}
+.copy .link:after{display:none}
+.copy .btn{padding:15px 24px}
+.field{position:absolute;inset:-67px 0 0;z-index:-1;overflow:hidden;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+canvas{display:block;width:100%;height:100%;mask-image:radial-gradient(ellipse 52% 56%,transparent 34%,#000 89%)}
+.console{position:absolute;margin:0;padding:13px 15px;border:1px dashed #ffffff47;font:clamp(11px,.91vw,16px)/1.55 Consolas,monospace;text-align:left;background:#080808e8;color:#999;border-radius:5px;min-width:26ch;animation:fade 1.3s .25s both}
+.console::first-line{color:white}
+.left{left:3%;top:32%}.right{right:3%;top:51%}
+.ticker{height:68px;border:1px solid #252525;border-radius:60px;background:#111}
+.track{font-size:clamp(18px,1.48vw,25px);gap:3vw;padding-right:3vw;flex:none}
+.track svg{width:15px}
+.ticker:hover .track{animation-play-state:paused}
+.g4 .card{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding:64px 0;border-top:1px solid #303030}
+.g4 .card:nth-child(even) .info{order:1}
+.info p{margin:18px 0;max-width:480px}
+.info .ico{background:#eee;color:#111;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;margin-bottom:24px}
+.ico svg{width:24px}
+.info h3{font-size:clamp(28px,2.7vw,46px)}
+.demo,.audit,.preview{border:1px solid #ffffff30;transform:perspective(1050px) rotateY(-6deg) rotateX(4deg);transition:transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .65s,opacity .8s}
+.demo{background:linear-gradient(135deg,#1d1d1d,#101010);border-radius:20px;box-shadow:0 15px 50px #0006;overflow:hidden}
+.card:nth-child(even) .demo,.proj:nth-child(odd) .preview{transform:perspective(1050px) rotateY(6deg) rotateX(4deg)}
+.card:hover .demo,.card:hover .preview,.preview:focus-visible,.audit:hover{transform:perspective(1050px) rotateY(0);box-shadow:0 18px 65px #8882}
+.audit.waiting{transform:translateY(40px)}
+.cap,.line{display:flex;align-items:center;gap:12px}
+.cap{font-size:14px;padding:18px 24px;color:#ccc;border-bottom:1px solid #333}
+.cap i{width:8px;height:8px;background:#777;border-radius:100%;box-shadow:13px 0 #555,26px 0 #444;margin-right:28px}
+.cap strong{margin-left:auto;font:11px monospace}
+.screen{padding:24px}
+.query{font:14px/1.5 Consolas,monospace;padding:13px;background:#080808;border:1px solid #333;border-radius:9px}
+.meter{height:3px;background:#eee;transform-origin:left;margin:18px 0}
+.line{font-size:15px;justify-content:space-between;padding:11px 0;color:#ccc}
+.line em{font:13px monospace;color:#fff}
+.playing .meter{animation:progress 8s infinite}
+.playing .line{animation:step 8s infinite}
+.playing .line:nth-child(4){animation-name:step2}
+.playing .line:nth-child(5){animation-name:step3}
+@keyframes progress{0%,100%{transform:scaleX(0)}65%,94%{transform:scaleX(1)}}
+@keyframes step{0%,12%,100%{opacity:.15;translate:0 5px}20%,92%{opacity:1;translate:0}}
+@keyframes step2{0%,32%,100%{opacity:.15;translate:0 5px}40%,92%{opacity:1;translate:0}}
+@keyframes step3{0%,53%,100%{opacity:.15;translate:0 5px}62%,92%{opacity:1;translate:0}}
+@media(max-width:1080px){.console{font-size:10px;padding:8px;min-width:0}.left{top:15%}.right{top:auto;bottom:5%}.copy h1{font-size:6.4vw}nav{left:56%}}
+@media(max-width:780px){
+header .in{height:56px;padding:0 14px}.brand .star{width:24px}.contactLink{padding:6px 11px}
+nav{left:50%;border:1px solid #444;border-radius:24px;top:110%}
+.hero{min-height:610px;padding:96px 0 42px}
+.copy h1{font-size:clamp(42px,13vw,70px);margin:24px auto;max-width:8em}
+.copy h1 b{text-wrap:balance}
+.copy p{font-size:16px}
+.copy .acts{gap:9px}
+.copy .btn,.copy .link{padding:12px 15px;font-size:13px}
+.console{display:none}
+canvas{mask-image:radial-gradient(ellipse 85% 43%,transparent 25%,#000 100%)}
+.ticker{height:56px}.track{gap:24px;padding-right:24px}
+.g4 .card{grid-template-columns:100%;gap:32px;padding:40px 0}
+.g4 .card:nth-child(even) .info{order:0}
+.screen,.cap{padding:16px}.cap,.query,.line{font-size:13px}
+.cap i{display:none}
+.demo,.audit,.preview,.card:nth-child(even) .demo,.proj:nth-child(odd) .preview{transform:none}
+}
+@media(max-width:359px){.copy .btn,.copy .link{padding:11px 10px;font-size:12px}}
+@media(min-width:781px) and (max-width:1080px){.hero{min-height:max(665px,calc(92svh - 150px))}}
+@media(max-width:780px){.hero{min-height:clamp(590px,80svh,720px);padding-top:56px}}
+.demo .line:nth-child(4){transition:color .3s}
+.g4 .card:nth-child(2) .line:nth-child(4){font-size:19px;color:white}
+.g4 .card:nth-child(2) .line:last-child{padding-top:0}
+@media(prefers-reduced-motion:reduce){.demo,.audit,.preview,.card:nth-child(even) .demo,.proj:nth-child(odd) .preview{transform:none}}
+
+.brand strong span{font:inherit}
+.language{position:relative;margin-left:auto;margin-right:18px;font:600 14px Arial;display:flex;align-items:center;gap:8px;padding:10px 4px}
+.language:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+.language select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.language:focus-within{outline:2px solid white;outline-offset:2px;border-radius:6px}
+.contactLink{margin-left:0}
+html:not(:lang(pl)) .copy h1{font-size:min(5.15vw,94px)}
+html:lang(uk) h1,html:lang(uk) h2{letter-spacing:-.055em}
+@media(max-width:1100px){nav{left:49%;gap:16px}.brand{font-size:16px}.language{margin-right:10px}}
+@media(max-width:950px){.brand strong span{display:none}nav{left:45%;gap:14px;font-size:14px}.contactLink{gap:8px;padding:9px 14px}}
+@media(max-width:780px){nav{left:50%;font-size:22px}.contactLink{padding:7px 10px}.language{font-size:12px;margin-right:7px}.brand{font-size:15px}html:not(:lang(pl)) .copy h1{font-size:clamp(34px,10.6vw,65px);max-width:9em}.copy small{letter-spacing:.5px}.copy p{max-width:min(95%,500px)}.head{gap:8px}.res li{gap:6px}.audit{padding:15px}.contact h2{font-size:clamp(36px,10vw,64px)}.contact p{max-width:min(510px,94%)}}
+@media(max-width:380px){.contactLink{font-size:12px}.brand .star{width:20px}.language{margin-right:3px}.head b{font-size:15px}#phase{font-size:10px}.copy .acts{gap:6px}.copy .link,.copy .btn{font-size:12px;padding:10px 9px}}
