@@ -128,7 +128,22 @@ header .in{position:relative;width:min(92%,1130px);height:66px;background:#15151
 .copy small{color:#bbb}
 .copy p{max-width:min(90%,560px);margin:auto;text-wrap:balance;font-size:clamp(17px,1.3vw,20px)}
 .copy h1{font-size:clamp(54px,5.75vw,105px);line-height:1.04;letter-spacing:-.065em;margin:28px 0 24px}
-h1 span:last-child b{background:linear-gradient(105deg,#888 30%,#eee 50%,#888 70%);background-size:230% 100%;color:transparent;background-clip:text;animation:rise 1s .13s both,shine 8s linear infinite}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ @media (min-width:781px) and (hover:hover) and (pointer:fine){
+  h1 span:last-child b{background:linear-gradient(105deg,#888 30%,#eee 50%,#888 70%);background-size:230% 100%;color:transparent;-webkit-background-clip:text;background-clip:text;animation:rise 1s .13s both,shine 8s linear infinite}
+ }
+}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:780px){
+ .hero .copy small{display:block;text-align:center;text-wrap:balance;color:#ccc;font:500 clamp(10px,2.85vw,12px)/1.5 Arial,sans-serif;letter-spacing:.065em}
+ .hero .copy small i{display:none}
+ .hero h1 span{padding-inline:0}
+ .hero h1 span:last-child b{color:#bbb;animation:rise 1s .13s both,pulseText 7s ease-in-out infinite}
+ .hero .copy .btn{background:linear-gradient(#fff,#f4f4f4);color:#101010}
+ header button i{background:currentColor}
+ header button{color:#fff}
+}
+@keyframes pulseText{50%{color:#eee}}
 @keyframes shine{from{background-position:180%}to{background-position:-50%}}
 .copy .acts{gap:14px}
 .copy .link{border:1px solid #ffffff42;padding:14px 22px;border-radius:40px;background:#111;transition:background .3s}
